@@ -14,6 +14,7 @@ Thumbs.db
 *.swp
 *.swo
 *~
+README-cloudshell.txt
 
 # Build & distribution outputs (shared across Python, Rust, Web, Mobile)
 build/
@@ -126,8 +127,7 @@ pnpm-lock.yaml
 out/
 .parcel-cache/
 .cache/
-
-# Environment files are covered in the General section above
+.npm/
 
 # TypeScript
 *.tsbuildinfo
@@ -200,13 +200,17 @@ wandb/
 *.dvc
 
 # =============================================================================
-# Docker / Infrastructure
+# Docker / Infrastructure / Terraform
 # =============================================================================
 docker-compose.override.yml
 .terraform/
 *.tfstate
 *.tfstate.*
 .terraform.lock.hcl
+override.tf
+override.tf.json
+*.tfvars
+*.tfvars.json
 
 # =============================================================================
 # Secrets (never commit these)
@@ -219,3 +223,21 @@ docker-compose.override.yml
 *.crt
 secrets/
 .secrets/
+igcloud-digest-app
+igcloud-digest-app.pub
+*.json
+!package.json
+!tsconfig.json
+
+# =============================================================================
+# System & Environment specific
+# =============================================================================
+.bash_history
+.bash_logout
+.bashrc
+.codeoss/
+.config/
+.gemini/
+.gitconfig
+.profile
+.sudo_as_admin_successful
