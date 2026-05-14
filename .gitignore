@@ -1,0 +1,61 @@
+# --- Logs & Temporary Files ---
+*.log
+tmp/
+
+# --- Terraform ---
+# Local .terraform directory containing providers and modules
+.terraform/
+# Distributed state files
+*.tfstate
+*.tfstate.*
+# Terraform dependency lock file (optional to ignore, but often ignored in dynamic environments)
+.terraform.lock.hcl
+# Sensitive variable files
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+
+# --- Python (if using for the Digest Agent) ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# --- Node.js (if using for the Webview/Agent) ---
+node_modules/
+dist/
+
+# --- Secrets & Environment ---
+# Ignore SSH keys
+igcloud-digest-app
+igcloud-digest-app.pub
+
+# Ignore environment variable files
+.env
+.env.*
+# Ignore service account keys (be careful with ! exceptions)
+*.json
+!package.json
+!tsconfig.json
+
+# --- IDEs & OS ---
+.vscode/
+.idea/
+.DS_Store
+
+# --- System & Environment specific ---
+.bash_history
+.bash_logout
+.bashrc
+.cache/
+.codeoss/
+.config/
+.gemini/
+.gitconfig
+.npm/
+.profile
+.sudo_as_admin_successful
+README-cloudshell.txt
