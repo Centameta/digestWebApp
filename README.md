@@ -1,71 +1,52 @@
-# template-repo
+# digestWebApp
 
-A clean, multi-purpose project template for **Python · Rust · Web · Mobile · AI/ML · Agentic** solutions.
+Infrastructure and planning for an automated Rust news and content-digest service on Google Cloud.
 
-## Repository Structure
+The workflow collects Rust ecosystem updates, uses Vertex AI to rank and summarize them, and prepares approved blog posts and social-media content. It is designed for a serverless, event-driven deployment using Cloud Run, Cloud Scheduler, Secret Manager, Cloud SQL, and Pub/Sub.
 
-```
-template-repo/
-├── .github/
-│   ├── ISSUE_TEMPLATE/
-│   │   ├── bug_report.md           # Bug report template
-│   │   └── feature_request.md     # Feature request template
-│   ├── workflows/
-│   │   ├── ci.yml                  # CI pipeline (enable steps for your stack)
-│   │   └── source-branch-check.yml # Enforces PRs to main come from development
-│   └── PULL_REQUEST_TEMPLATE.md
-├── docs/
-│   └── getting-started.md          # Step-by-step setup guide
-├── .gitignore                      # Covers Python, Rust, Web, Mobile, AI/ML
-├── centa_ruleset.json              # Branch-protection rulesets (import into GitHub)
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── LICENSE                         # Apache 2.0
-└── README.md
-```
+## Repository contents
 
-## Branching Model
-
-| Branch | Purpose |
+| Path | Purpose |
 |---|---|
-| `main` | Stable, production-ready code |
-| `development` | Active integration — all feature branches merge here first |
+| `main.tf` | Google Cloud infrastructure for Cloud Run, Cloud SQL, Secret Manager, Scheduler, Pub/Sub, and IAM |
+| `planning.md` | Architecture and implementation planning notes |
+| `system.png` | Workflow diagram |
+| `docs/` | Project documentation |
+| `.github/` | Repository automation and pull-request templates |
 
-## Quick Start
+## Planned workflow
 
-1. Click **"Use this template"** to create a new repository.
-2. See **[docs/getting-started.md](docs/getting-started.md)** for language-specific setup steps.
-3. Uncomment the relevant block in **`.github/workflows/ci.yml`** for your stack.
-4. Import branch-protection rulesets from **`centa_ruleset.json`** (see [Branch Protection](#branch-protection) below).
+1. Cloud Scheduler starts the digest job daily.
+2. Cloud Run gathers updates from Rust blogs, crates.io, and GitHub.
+3. Vertex AI ranks the updates and drafts summaries and social posts.
+4. An approval step sends draft content for review.
+5. Approved content is published to the Centameta website and social channels.
 
-## Branch Protection
+## Google Cloud resources
 
-`centa_ruleset.json` contains two ready-to-import GitHub rulesets:
+The Terraform configuration creates and connects:
 
-| Ruleset | Target | What it enforces |
-|---|---|---|
-| `centa-main-protection` | `main` | No direct push; PRs only from `development`; 1 approval required; CI must pass; no unresolved threads; linear history; only admins can delete |
-| `centa-development-protection` | `development` | No direct push; PRs required; 1 approval required; CI must pass; only admins can delete |
+- A Cloud Run digest service
+- Cloud SQL for PostgreSQL
+- Cloud Scheduler and a daily Cloud Run job
+- Secret Manager
+- Pub/Sub
+- Required service accounts and IAM roles
 
-**How to import:**
+## Configuration
 
-1. Go to your repository → **Settings → Rules → Rulesets**.
-2. Click **New ruleset → Import ruleset**.
-3. Paste the first `{ … }` object from `centa_ruleset.json` and save.
-4. Repeat for the second object.
+The Terraform provider and project settings are in `main.tf`. Before applying:
 
-> **Note:** `actor_id: 5` in `bypass_actors` maps to the built-in **Admin** repository role, which is the only role that can bypass these rules, delete branches, or force-push.
+1. Install Terraform and authenticate with Google Cloud.
+2. Set the `digestwebapp` project or replace it with the target project ID.
+3. Review Secret Manager values, database credentials, and the container image.
+4. Run `terraform init`, `terraform plan`, and `terraform apply`.
 
-## Supported Stacks
+> The Cloud Run image is currently a placeholder and must be replaced with the implementation image before deployment.
 
-| Domain | Key Tools |
-|---|---|
-| Python | pip, venv, ruff, mypy, pytest |
-| Rust | cargo, rustfmt, clippy |
-| Web | Node, Vite, TypeScript, ESLint, Prettier |
-| Mobile | Flutter / React Native |
-| AI / ML | PyTorch, Transformers, LangChain |
-| Agentic | OpenAI, Anthropic, LangGraph |
+## Documentation
+
+See [planning.md](planning.md) for the proposed architecture and [docs/getting-started.md](docs/getting-started.md) for repository setup.
 
 ## License
 
